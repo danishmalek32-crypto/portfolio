@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danish Malek | Creative Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Danish Malek, showcasing creative development, 3D animations, and modern web design.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #ffffff;
+            --accent-purple: #bc13fe;
+            --accent-cyan: #00f2ff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Outfit', sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            cursor: none;
+        }
+
+        canvas#galaxy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .v-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .section {
+            padding: 10rem 0;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .glass-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            padding: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .glass-btn:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px var(--accent-cyan);
+        }
+
+        /* Typography */
+        .gradient-text {
+            font-family: var(--font-heading);
+            font-size: 6rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.8;
+            height: 1.5em;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            text-align: center;
+            background: linear-gradient(to right, #fff, rgba(255,255,255,0.4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero */
+        #hero {
+            position: relative;
+            text-align: center;
+        }
+
+        .cta-group {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-cyan));
+            color: #000;
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #fff;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-glow {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        /* Grid Layouts */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .project-img {
+            height: 200px;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            filter: saturate(0.8);
+            transition: 0.4s;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-card:hover .project-img {
+            filter: saturate(1.2);
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .skill-item {
+            text-align: center;
+        }
+
+        .circular-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--color) calc(var(--percent, 0) * 1%), var(--glass-border) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: background 1s ease-out;
+        }
+
+        .circular-progress::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: var(--bg-color);
+            border-radius: 50%;
+        }
+
+        .skill-val {
+            position: relative;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Contact */
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: #fff;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* Floating Elements */
+        .social-icons {
+            position: fixed;
+            left: 2rem;
+            bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+
+        #music-toggle {
+            position: fixed;
+            right: 2rem;
+            bottom: 2rem;
+            width: auto;
+            border-radius: 100px;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 100;
+            color: #fff;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mouse {
+            width: 26px;
+            height: 44px;
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .mouse::before {
+            content: '';
+            width: 4px;
+            height: 8px;
+            background: #fff;
+            position: absolute;
+            left: 50%;
+            top: 10px;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            animation: scroll-anim 2s infinite;
+        }
+
+        @keyframes scroll-anim {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(15px); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .gradient-text { font-size: 4rem; }
+            .projects-grid { grid-template-columns: 1fr 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            body { cursor: default; }
+            .cursor, .cursor-glow { display: none; }
+            .gradient-text { font-size: 3rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 1.5rem; }
+            .section { padding: 6rem 0; }
+            .social-icons { left: 1rem; bottom: 1rem; }
+            #music-toggle { right: 1rem; bottom: 1rem; }
+            .cta-group { flex-direction: column; }
+        }
+    </style>
+
+    <!-- Three.js -->
+    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.156.1/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-glow"></div>
+
+    <!-- Galaxy Background -->
+    <canvas id="galaxy-bg"></canvas>
+
+    <!-- Music Control -->
+    <button id="music-toggle" class="glass-btn">
+        <span class="icon">Play Music</span>
+    </button>
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="v-center">
+            <div class="container">
+                <div class="glass-card hero-content reveal">
+                    <h1 class="gradient-text">Danish Malek</h1>
+                    <p class="tagline"><span id="typing-text"></span></p>
+                    <div class="cta-group">
+                        <a href="#projects" class="btn-primary">View Projects</a>
+                        <a href="#contact" class="btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">About Me</h2>
+                <div class="about-grid">
+                    <div class="glass-card reveal">
+                        <p>I am a passionate creative developer dedicated to building immersive digital experiences. With a focus on modern aesthetics and high-performance animations, I turn complex ideas into elegant solutions.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <p>Specializing in 3D web experiences, I leverage technologies like Three.js and modern JavaScript to create high-end applications that stand out in the digital landscape.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="glass-card project-card reveal">
+                        <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800');"></div>
+                        <h3>Neon Nexus</h3>
+                        <p>A futuristic dashboard with real-time data visualization.</p>
+                    </div>
+                    <div class="glass-card project-card reveal">
+                        <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&q=80&w=800');"></div>
+                        <h3>Gravity Labs</h3>
+                        <p>Experimental 3D engine for browser-based simulations.</p>
+                    </div>
+                    <div class="glass-card project-card reveal">
+                        <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=800');"></div>
+                        <h3>Cyber Slate</h3>
+                        <p>Premium SaaS landing page with glassmorphism design.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="container">
+                <h2 class="section-title reveal">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item reveal">
+                        <div class="circular-progress" data-percent="90" style="--color: #bc13fe;">
+                            <span class="skill-val">90%</span>
+                        </div>
+                        <h4>Laravel</h4>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="circular-progress" data-percent="85" style="--color: #00f2ff;">
+                            <span class="skill-val">85%</span>
+                        </div>
+                        <h4>Three.js</h4>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="circular-progress" data-percent="95" style="--color: #bc13fe;">
+                            <span class="skill-val">95%</span>
+                        </div>
+                        <h4>Modern UI</h4>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="circular-progress" data-percent="80" style="--color: #00f2ff;">
+                            <span class="skill-val">80%</span>
+                        </div>
+                        <h4>Motion Design</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="glass-card contact-container reveal">
+                    <h2 class="section-title">Let's Connect</h2>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Social Floating Icons -->
+    <div class="social-icons">
+        <a href="https://instagram.com/danishmalek" target="_blank" class="social-link glass-btn" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://linkedin.com/in/danishmalek" target="_blank" class="social-link glass-btn" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://threads.net/@danishmalek" target="_blank" class="social-link glass-btn" title="Threads">
+            <svg width="24" height="24" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M141.5 77.5C141.5 86.5 137.5 95 129.5 101.5C122.5 107 113.5 110 104 110C101.5 110 99.5 109.5 97.5 109V110C97.5 120 102.5 127 111.5 127C118.5 127 125 124 130 119L139 128C132 135.5 122.5 140 111.5 140C94.5 140 82.5 128 82.5 110V77.5C82.5 67.5 87.5 60.5 96.5 60.5C105.5 60.5 110.5 67.5 110.5 77.5V101.5C110.5 104.5 111.5 106.5 114 106.5C116.5 106.5 118 104.5 118 101.5V77.5C118 64 111.5 54.5 96.5 54.5C81.5 54.5 72.5 64 72.5 77.5V110C72.5 132.5 88 147.5 111.5 147.5C125 147.5 136.5 141.5 144.5 132C151.5 141.5 163 147.5 177 147.5C183.5 147.5 189 146 192 144V130C189.5 131.5 185 132.5 180.5 132.5C171 132.5 165.5 127.5 164.5 118C169 111 172.5 101.5 172.5 90.5C172.5 51 143 21.5 107.5 21.5C72 21.5 42.5 51 42.5 90.5C42.5 130 72 159.5 107.5 159.5C125 159.5 140 152.5 150.5 141.5L159.5 150.5C146.5 164 128.5 172.5 107.5 172.5C65.5 172.5 30 137 30 95C30 53 65.5 17.5 107.5 17.5C149.5 17.5 185 53 185 95C185 104.5 183.5 113.5 180.5 122C181.5 138 189.5 152.5 204.5 152.5C210 152.5 215 151 218.5 149V163C213.5 165.5 206.5 167.5 198.5 167.5C181 167.5 168.5 154.5 165.5 136.5C157.5 147 144 152.5 129.5 152.5C104 152.5 86.5 135 86.5 110V77.5C86.5 70.5 89.5 66.5 94.5 66.5C99.5 66.5 102.5 70.5 102.5 77.5V101.5C102.5 108.5 106.5 112.5 112.5 112.5C118.5 112.5 122.5 108.5 122.5 101.5V77.5C122.5 63 114 53.5 94.5 53.5C75 53.5 64 63 64 77.5V110C64 126 73 138.5 88.5 144.5L81.5 152.5C62 144 50 128.5 50 110V77.5C50 54 67.5 37.5 94.5 37.5C121.5 37.5 139 54 139 77.5V101.5C139 113.5 132.5 122.5 122.5 122.5C115 122.5 109 119.5 106 114C104 116.5 100 118 95.5 118C85.5 118 77.5 110 77.5 100C77.5 90 85.5 82 95.5 82C100 82 104 83.5 106 86V82.5C106 75.5 109 71.5 114 71.5C119 71.5 122 75.5 122 82.5V101.5C122 104.5 123 106.5 125.5 106.5C128 106.5 129.5 104.5 129.5 101.5V82.5C129.5 69 123 59.5 108 59.5C93 59.5 84 69 84 82.5V100C84 107 89 112 95.5 112C102 112 107 107 107 100V82.5C107 77.5 109.5 75 113 75C116.5 75 119 77.5 119 82.5V101.5C119 110 112.5 116.5 104 116.5C98.5 116.5 94 114.5 91 110.5V111C91 123 98.5 132 109.5 132C118 132 125 127.5 129 121L138 130C132.5 137.5 121.5 143 109.5 143C91.5 143 78 130 78 111V82.5C78 72 83.5 65 93.5 65C103.5 65 109 72 109 82.5V101.5C109 105 111 107.5 114.5 107.5C118 107.5 120 105 120 101.5V82.5C120 67 112.5 57 93.5 57C74.5 57 65 67 65 82.5V111C65 131 77.5 145 100 150.5L93.5 159.5C69 152.5 52.5 134 52.5 111V82.5C52.5 57 73.5 39.5 100 39.5C126.5 39.5 147.5 57 147.5 82.5V101.5C147.5 117 138.5 129 125.5 129C116 129 108.5 123.5 105.5 115.5C103 119.5 98.5 122 93 122C81.5 122 72.5 112 72.5 100C72.5 88 81.5 78 93 78C98.5 78 103 80.5 105.5 84.5V82.5C105.5 73.5 109.5 68.5 116 68.5C122.5 68.5 126.5 73.5 126.5 82.5V101.5C126.5 106.5 128.5 109.5 132 109.5C135.5 109.5 137.5 106.5 137.5 101.5V82.5C137.5 66.5 129 55.5 110.5 55.5C92 55.5 81.5 66.5 81.5 82.5V100C81.5 109 87.5 115 95.5 115C103.5 115 109.5 109 109.5 100V82.5C109.5 76 113 72.5 118 72.5C123 72.5 126.5 76 126.5 82.5V101.5C126.5 113.5 118.5 122.5 108 122.5C101.5 122.5 96 119.5 92.5 114.5V115C92.5 130 102 142 115.5 142C126 142 134.5 136.5 139.5 128.5L148.5 137.5C142 147 130 154 115.5 154C94.5 154 78.5 139 78.5 115V82.5C78.5 71 85.5 63 97 63C108.5 63 115.5 71 115.5 82.5V101.5C115.5 105.5 118 108.5 122 108.5C126 108.5 128.5 105.5 128.5 101.5V82.5C128.5 65 119.5 54 97 54C74.5 54 63.5 65 63.5 82.5V115C63.5 139 79.5 156.5 107.5 163.5L100 172.5C71 164.5 50 142.5 50 115V82.5C50 52.5 75 35 107.5 35C140 35 165 52.5 165 82.5V101.5C165 121 154 136 137.5 136C125.5 136 116 129 112 119V119Z" fill="currentColor"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        import * as THREE from 'three';
+
+        // --- Three.js Galaxy Background ---
+        const canvas = document.querySelector('#galaxy-bg');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 3;
+
+        // Galaxy Parameters
+        const parameters = {
+            count: 50000,
+            size: 0.01,
+            radius: 5,
+            branches: 3,
+            spin: 1,
+            randomness: 0.2,
+            randomnessPower: 3,
+            insideColor: '#bc13fe',
+            outsideColor: '#00f2ff'
+        };
+
+        let geometry = null;
+        let material = null;
+        let points = null;
+
+        const generateGalaxy = () => {
+            if (points !== null) {
+                geometry.dispose();
+                material.dispose();
+                scene.remove(points);
+            }
+
+            geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(parameters.count * 3);
+            const colors = new Float32Array(parameters.count * 3);
+
+            const colorInside = new THREE.Color(parameters.insideColor);
+            const colorOutside = new THREE.Color(parameters.outsideColor);
+
+            for (let i = 0; i < parameters.count; i++) {
+                const i3 = i * 3;
+
+                const radius = Math.random() * parameters.radius;
+                const spinAngle = radius * parameters.spin;
+                const branchAngle = (i % parameters.branches) / parameters.branches * Math.PI * 2;
+
+                const randomX = Math.pow(Math.random(), parameters.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * parameters.randomness * radius;
+                const randomY = Math.pow(Math.random(), parameters.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * parameters.randomness * radius;
+                const randomZ = Math.pow(Math.random(), parameters.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * parameters.randomness * radius;
+
+                positions[i3 + 0] = Math.cos(branchAngle + spinAngle) * radius + randomX;
+                positions[i3 + 1] = randomY;
+                positions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + randomZ;
+
+                const mixedColor = colorInside.clone();
+                mixedColor.lerp(colorOutside, radius / parameters.radius);
+
+                colors[i3 + 0] = mixedColor.r;
+                colors[i3 + 1] = mixedColor.g;
+                colors[i3 + 2] = mixedColor.b;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            material = new THREE.PointsMaterial({
+                size: parameters.size,
+                sizeAttenuation: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending,
+                vertexColors: true
+            });
+
+            points = new THREE.Points(geometry, material);
+            scene.add(points);
+        };
+
+        generateGalaxy();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        const tick = () => {
+            const elapsedTime = clock.getElapsedTime();
+            points.rotation.y = elapsedTime * 0.1;
+            renderer.render(scene, camera);
+            window.requestAnimationFrame(tick);
+        };
+        tick();
+
+        // --- Custom Cursor ---
+        const cursor = document.querySelector('.cursor');
+        const cursorGlow = document.querySelector('.cursor-glow');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            cursorGlow.animate({
+                left: e.clientX + 'px',
+                top: e.clientY + 'px'
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // --- Typing Animation ---
+        const typingText = document.querySelector('#typing-text');
+        const phrases = ["Full Stack Developer", "3D Web Enthusiast", "Creative Problem Solver"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                typingText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // --- Scroll Reveal ---
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            const revealPoint = 150;
+
+            reveals.forEach(el => {
+                const revealTop = el.getBoundingClientRect().top;
+                if (revealTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                    
+                    if (el.classList.contains('skill-item')) {
+                        const progress = el.querySelector('.circular-progress');
+                        const percent = progress.getAttribute('data-percent');
+                        progress.style.setProperty('--percent', percent);
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+
+        // --- Music Toggle ---
+        const musicBtn = document.querySelector('#music-toggle');
+        const audio = document.querySelector('#bg-music');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                musicBtn.querySelector('.icon').textContent = 'Play Music';
+            } else {
+                audio.play().catch(e => console.log("Audio play blocked: ", e));
+                musicBtn.querySelector('.icon').textContent = 'Pause Music';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            type();
+            reveal();
+        });
+    </script>
+</body>
+</html>
